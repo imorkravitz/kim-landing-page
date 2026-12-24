@@ -67,7 +67,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="https://wa.link/ntdrz1"
+                  href="https://wa.chatfuel.com/kimgafson"
               onClick={() => trackCTA('whatsapp_consult', 'footer')}
                   target="_blank"
                   rel="noopener noreferrer"

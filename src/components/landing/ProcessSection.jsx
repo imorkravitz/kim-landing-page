@@ -150,7 +150,7 @@ export default function ProcessSection() {
 
         <div className="text-center mt-14">
           <a
-            href="https://wa.link/ntdrz1"
+            href="https://wa.chatfuel.com/kimgafson"
               onClick={() => trackCTA('whatsapp_consult', 'process')}
             target="_blank"
             rel="noopener noreferrer"

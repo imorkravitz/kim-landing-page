@@ -37,7 +37,7 @@ export default function FloatingCTA() {
           
           <div className="space-y-3">
             <a
-              href="https://wa.link/ntdrz1"
+              href="https://wa.chatfuel.com/kimgafson"
               onClick={() => trackCTA('whatsapp_consult', 'floating_bubble')}
               target="_blank"
               rel="noopener noreferrer"

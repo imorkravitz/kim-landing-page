@@ -59,7 +59,7 @@ export const BUSINESS = {
 
   /** ערוצי שירות לקוחות שכבר קיימים ועובדים */
   whatsappSupport: 'https://wa.link/r2etxn',
-  whatsappConsult: 'https://wa.link/ntdrz1',
+  whatsappConsult: 'https://wa.chatfuel.com/kimgafson',
 
   site: 'https://kimgafson.co.il',
 

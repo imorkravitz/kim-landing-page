@@ -118,7 +118,7 @@ export default function SuccessStories() {
             </div>
 
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href="https://wa.link/ntdrz1" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.chatfuel.com/kimgafson" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="bg-[#25D366] hover:bg-[#20BA5C] text-white px-8 py-6 text-lg rounded-full">
                   <WhatsAppIcon className="w-5 h-5 ml-2" />
                   רוצה להיות הסיפור הבא?
@@ -182,7 +182,7 @@ export default function SuccessStories() {
           <p className="text-white/80 text-lg mb-8">
             התחילי את המסע שלך היום וצטרפי למאות הנשים שכבר הצליחו
           </p>
-          <a href="https://wa.link/ntdrz1" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.chatfuel.com/kimgafson" target="_blank" rel="noopener noreferrer">
             <Button size="lg" className="bg-white text-[#8B7F4B] hover:bg-gray-100 px-10 py-6 text-lg rounded-full">
               <WhatsAppIcon className="w-5 h-5 ml-2" />
               בואי נתחיל

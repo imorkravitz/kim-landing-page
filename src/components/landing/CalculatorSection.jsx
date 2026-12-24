@@ -330,7 +330,7 @@ export default function CalculatorSection() {
                       קבלי ליווי צמוד מדיאטנית קלינית עם תפריט אישי, מעקב יומי ותמיכה מלאה
                     </p>
                     <a 
-                      href="https://wa.link/ntdrz1"
+                      href="https://wa.chatfuel.com/kimgafson"
                       target="_blank"
                       rel="noopener noreferrer"
                     >

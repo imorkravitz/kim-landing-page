@@ -34,7 +34,7 @@ export default function CTASection() {
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center mb-12">
-            <a href="https://wa.link/ntdrz1"
+            <a href="https://wa.chatfuel.com/kimgafson"
               onClick={() => trackCTA('whatsapp_consult', 'closing_cta')} target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg" 

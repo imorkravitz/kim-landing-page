@@ -80,7 +80,7 @@ export default function StickyCTA() {
     >
       <div className="px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-sm border-t border-[var(--border-default)]">
         <a
-          href="https://wa.link/ntdrz1"
+          href="https://wa.chatfuel.com/kimgafson"
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackCTA('whatsapp_consult', 'sticky')}
