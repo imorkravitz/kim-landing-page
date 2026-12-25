@@ -395,7 +395,7 @@ export default function TestimonialsSection() {
         </div>
 
         <div className="text-center mt-12 flex flex-wrap gap-4 justify-center">
-          <a href="https://wa.chatfuel.com/kimgafson"
+          <a href="/whatsapp"
               onClick={() => trackCTA('whatsapp_consult', 'testimonials')} target="_blank" rel="noopener noreferrer">
             <
 // @ts-ignore

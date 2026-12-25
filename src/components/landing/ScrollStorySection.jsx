@@ -492,7 +492,7 @@ function PhaseHero() {
 
             {/* Primary CTA — spring lift + glow on hover */}
             <motion.a
-              href="https://wa.chatfuel.com/kimgafson"
+              href="/whatsapp"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackCTA('whatsapp_consult', 'hero')}
@@ -1766,7 +1766,7 @@ function PhaseSupport() {
           </motion.div>
           <motion.div variants={item}>
             <motion.a
-              href="https://wa.chatfuel.com/kimgafson"
+              href="/whatsapp"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackCTA('whatsapp_consult', 'hero')}
