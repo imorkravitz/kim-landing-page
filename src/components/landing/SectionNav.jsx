@@ -258,7 +258,7 @@ export default function SectionNav({ sections, offset = 64 }) {
               </nav>
 
               <a
-                href="https://wa.chatfuel.com/kimgafson"
+                href="/whatsapp"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackCTA('whatsapp_consult', 'navbar')}

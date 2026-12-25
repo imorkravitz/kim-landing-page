@@ -169,7 +169,7 @@ export default function HeroSection() {
             {/* CTA Button */}
             <div className="mb-12 flex flex-col sm:flex-row gap-6 items-center sm:items-start ">
               <a 
-                href="https://wa.chatfuel.com/kimgafson"
+                href="/whatsapp"
               onClick={() => trackCTA('whatsapp_consult')}
                 target="_blank"
                 rel="noopener noreferrer"
