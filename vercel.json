@@ -6,7 +6,11 @@
       "permanent": false
     }
   ],
+  "headers": [
+    { "source": "/plans(.html)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "rewrites": [
+    { "source": "/plans", "destination": "/plans.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -1757,7 +1757,7 @@ function PhaseSupport() {
             <strong style={{ color: BRAND_INK }}>שהתהליך מסתיים</strong>.
           </motion.p>
           <motion.div variants={item} className="flex flex-col gap-2.5 lg:gap-2.5 mb-4 lg:mb-7">
-            {['ליווי יומיומי בווצאפ', 'קהילת תמיכה סגורה (בתוכנית נבחרת)', 'גיוון וגמישות מלאה בתפריט', 'פגישות מעקב אישיות חודשיות עם דיאטנית קלינית מהצוות'].map((f) => (
+            {['ליווי יומיומי בווצאפ', 'קהילת תמיכה סגורה בכל התוכניות', 'גיוון וגמישות מלאה בתפריט', 'פגישות מעקב אישיות חודשיות עם דיאטנית קלינית מהצוות'].map((f) => (
               <div key={f} className="flex items-center gap-2.5 lg:gap-3" dir="rtl">
                 <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: BRAND }} />
                 <span className="phase-bullet leading-snug lg:leading-relaxed font-semibold text-[#333]">{f}</span>

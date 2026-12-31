@@ -120,6 +120,7 @@
 
 | Date | File | Change |
 |------|------|--------|
+| 2026-12-31 | `PricingSection.jsx`, `public/plans.html`, `vercel.json` | 2027 plans: four cards (בייסיק, גולד, פרימיום קים, זוגות), no prices on the landing page; FAQ cancellation answer now states the fee; prices only on `/plans`, a copy of `plans-menu-2027/kim-plans-2027.html`. To update the menu: replace that file and match the card copy in `PricingSection.jsx`, then re-add the site links (search "site links" and `class="back"` / `class="wa"` in the current file). Kept out of Google on purpose: not in the sitemap, `noindex` header in `vercel.json`. |
 | 2026-12-25 | `vercel.json`, all consult CTAs | `/whatsapp` redirects (temporary) to wa.me with a preset message (no emoji: WhatsApp corrupts it); the 15 Chatfuel links now point to it. Change the number or text in `vercel.json` only. Plan and support links untouched. |
 | 2026-10-20 | `hooks/useFrameSequence.js` | Phone scrubs (stethoscope + plate) loaded frames one at a time, so on 4G only ~15/121 stethoscope frames had arrived when reached and it looked static. Now 6 parallel, coarse-to-fine (stride 16→1), 4-screen lead, blends across gaps ≤4 frames and snaps across wider ones. Verified Android Fast/Slow 4G + iPhone WebKit. |
 | 2026-10-20 | `ScrollVideoBackground.jsx`, `public/steth-seq/` | Phones: stethoscope scrubs an image sequence instead of the video (iOS seeks stepped the scrub); verified smooth on a real iPhone. Desktop unchanged. |

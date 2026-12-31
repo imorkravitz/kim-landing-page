@@ -1,12 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import img_4dfadad4e_KIM_LOGO from '../../assets/remote/4dfadad4e_KIM-LOGO.webp';
 import img_6a474e22f_Untitleddesign7 from '../../assets/remote/6a474e22f_Untitleddesign7.avif';
 import img_8fa64f760_1 from '../../assets/remote/8fa64f760_1.avif';
 import img_df0c9358a_2 from '../../assets/remote/df0c9358a_2.avif';
-import { Check, Star, Sparkles, ArrowLeft } from 'lucide-react';
-import { Button } from "@/components/ui/button";
+import { Check, ArrowLeft } from 'lucide-react';
 import { trackCTA } from '@/lib/analytics';
-import { Badge } from "@/components/ui/badge";
 
 
 const WHATSAPP_NUMBER = "972549655597"; // Replace with business number
@@ -15,7 +12,7 @@ const getWhatsAppLink = (plan) => {
   const message =
     `היי, הגעתי מהאתר של קים ואני מתעניינת ` +
     `בתוכנית ${plan.name} ל-${plan.months} חודשים. ` +
-    `אשמח לשמוע פרטים על הליווי והמחיר.`;
+    `אשמח לשמוע פרטים על הליווי.`;
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 };
@@ -29,7 +26,7 @@ const WhatsAppIcon = ({ className }) => (
 
 
 /**
- * Makes the three description blocks share a height.
+ * Makes the description blocks share a height.
  *
  * The plans have descriptions of different lengths, so "מה מקבלים?" started at
  * a different y in each card and the three feature lists never lined up.
@@ -37,7 +34,7 @@ const WhatsAppIcon = ({ className }) => (
  * leftover space, which differs per card, so it made the mismatch worse.
  *
  * This measures the natural height of each description and applies the tallest
- * to all three, which is the one thing CSS cannot express here without
+ * to all of them, which is the one thing CSS cannot express here without
  * subgrid. Re-measured on resize and when fonts finish loading, since both
  * change the wrap. Below md the cards stack and each is free again.
  */
@@ -64,7 +61,6 @@ function useEqualHeights(count) {
 
 export default function PricingSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const descRefs = useEqualHeights(3);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -84,77 +80,72 @@ export default function PricingSection() {
     return () => observer.disconnect();
   }, []);
 
+  // Copy matches the 2027 plans menu (public/plans.html). Change both together.
+  // No prices here on purpose: they live only on /plans.
+  const community = 'קהילת הוואטסאפ עם כל הדיאטניות';
   const plans = [
     {
       name: 'בייסיק',
-      ctaText: 'בואי נדבר על המסלול',
-      price: '439',
-      duration: 'התחלה ממוקדת',
-      commitment: 'הוראת קבע ל-3 חודשים',
-      subtitle: '(ללא תפיסת מסגרת)',
-      description: 'תוכנית קצרה וממוקדת, החל מהיום הראשון. נציב מטרות יחד, נבנה תפריט מותאם, גמיש ומאפשר ונצא לדרך לשלושה חודשי איזון תזונתי ותוצאות!',
-      featuresTitle: 'מה מקבלים?',
-      features: [
-        'פגישה אישית עם תזונאית אונליין בכל חודש (3 פגישות)',
-        'מעקב וליווי אישי יומיומי וצמוד בווצאפ',
-        '2 ערכות קיט לבחירתך במתנה',
-        'הרצאות תזונה בזום עם קים לכל הקהילה'
-      ],
-      months: '3',
       slug: 'basic',
-      bgColor: 'bg-[var(--surface-card)]',
-      headerColor: 'text-[var(--brand-ink)]',
-      isPopular: false,
-      paymentLink: 'https://meshulam.co.il/quick_payment?b=0650455637b3d3165c4edf567b80d7f7'
+      months: '3',
+      promise: 'שגרת תזונה שנבנית סביב החיים שלך.',
+      description: 'תוכנית קצרה וממוקדת, למי שרוצה להתחיל מסודר. כבר בפגישה הראשונה מגדירים מטרות, בונים תוכנית אישית וגמישה ויוצאים לדרך עם ליווי מקצועי וצמוד.',
+      features: [
+        '3 פגישות אישיות עם תזונאית אונליין, אחת בכל חודש',
+        'תוכנית תזונה מותאמת אישית',
+        'מעקב וליווי אישי יומיומי בוואטסאפ',
+        '2 ערכות קיט במתנה, לבחירתך',
+        community
+      ],
+      bgColor: 'bg-[var(--surface-card)]'
     },
     {
       name: 'גולד',
-      ctaText: 'בואי נדבר על המסלול',
-      price: '399',
-      duration: 'שינוי לאורך זמן',
-      commitment: 'הוראת קבע ל-6 חודשים',
-      subtitle: '(ללא תפיסת מסגרת)',
-      description: 'תוכנית תהליכית ואיכותית. מתאימה למי שמחפשת ללמוד לנהל את התזונה שלה בכל זמן ובכל סיטואציה. מפגישה לפגישה נדייק את החליפה התזונתית עבורך, נציב יעדים על ציר הזמן ונצעד יד ביד לתוצאות!',
-      featuresTitle: 'מה מקבלים?',
-      features: [
-        'פגישה אישית עם תזונאית אונליין בכל חודש (6 פגישות)',
-        'מעקב וליווי אישי יומיומי וצמוד בווצאפ',
-        '2 ערכות קיט לבחירתך במתנה',
-        'הרצאות תזונה בזום עם קים לכל הקהילה'
-      ],
-      months: '6',
       slug: 'gold',
+      months: '6',
+      promise: 'לא רק להתחיל שינוי. להפוך אותו לחלק מהחיים.',
+      description: 'תהליך מעמיק, למי שרוצה ללמוד לנהל את התזונה שלה בכל זמן ובכל סיטואציה. מפגישה לפגישה מדייקים את התוכנית, מציבים מטרות ובונים הרגלים שמתאימים לשגרה שלך גם לטווח הארוך.',
+      features: [
+        '6 פגישות אישיות עם תזונאית אונליין, אחת בכל חודש',
+        'תוכנית תזונה מותאמת אישית',
+        'מעקב וליווי אישי יומיומי בוואטסאפ',
+        '2 ערכות קיט במתנה, לבחירתך',
+        community
+      ],
       bgColor: 'bg-[var(--surface-sunken)]',
-      headerColor: 'text-[var(--brand-ink)]',
-      isPopular: true,
-      popularText: 'Most Popular',
-      paymentLink: 'https://meshulam.co.il/quick_payment?b=a4a8f69b137c30dbf763eb9b8576236a'
+      isPopular: true
     },
     {
-      name: 'נבחרת',
-      ctaText: 'בואי נדבר על המסלול',
-      price: '409',
-      duration: 'ליווי וקהילה',
-      commitment: 'הוראת קבע ל-12 חודשים',
-      subtitle: '(ללא תפיסת מסגרת)',
-      description: 'תוכנית אישית וקהילתית. מתאים למי שאנרגיית הקבוצה עושה לה טוב. בנוסף לפגישות והליווי האישי עם התזונאית, תקבלי פגישת מיקוד תזונתית ואישית עם קים. התוכנית משלבת קבוצה ייעודית סגורה, למוטיבציה יומיומית, השראה, רעיונות ואתגרים שבועיים שיתנו לך פוש לתהליך!',
-      featuresTitle: 'מה מקבלים?',
+      name: 'פרימיום קים',
+      slug: 'premium_kim',
+      months: '3',
+      promise: 'קים עצמה, איתך לאורך כל התהליך.',
+      description: 'התוכנית האישית ביותר שלנו. קים בונה איתך את התוכנית, מדייקת אותה לאורך הדרך, נפגשת איתך אישית ומלווה אותך בוואטסאפ ביום־יום. מקומות מוגבלים, לפי הזמינות של קים.',
       features: [
-        'פגישה אישית עם תזונאית אונליין בכל חודש (11 פגישות)',
-        'מעקב וליווי אישי יומיומי וצמוד בווצאפ',
-        'קבוצת ווצאפ סגורה לקהילה עם התזונאית',
-        '2 ערכות קיט לבחירתך במתנה',
-        'פגישה אישית עם קים: ייעוץ על נושאים תזונתיים ואישיים לבחירתך',
-        'הרצאות תזונה בזום עם קים לכל הקהילה'
+        '3 פגישות אישיות עם קים, אחת בחודש',
+        'תוכנית תזונה מותאמת אישית',
+        'מעקב וליווי אישי יומיומי עם קים בוואטסאפ',
+        community
       ],
-      months: '12',
-      slug: 'nivheret',
-      bgColor: 'bg-[var(--surface-highlight)]',
-      headerColor: 'text-[var(--brand-ink)]',
-      isPopular: false,
-      paymentLink: 'https://meshulam.co.il/quick_payment?b=db202b67221edf8de0a441989beb51ce'
+      bgColor: 'bg-[var(--surface-highlight)]'
+    },
+    {
+      name: 'זוגות',
+      slug: 'couples',
+      months: '3',
+      promise: 'משנים את התזונה ביחד, לא כל אחד לבד.',
+      description: 'לזוגות שרוצים להיכנס לתהליך יחד. תוכנית תזונה שמותאמת למטרות, להעדפות ולשגרה שלכם, ודיאטנית שמלווה אתכם יום־יום.',
+      features: [
+        '2 פגישות אישיות עם דיאטנית מהצוות',
+        'פגישה אישית עם קים',
+        'תוכנית תזונה מותאמת אישית',
+        'ליווי יומיומי של הדיאטנית לאורך כל 3 החודשים',
+        community
+      ],
+      bgColor: 'bg-[var(--surface-card)]'
     }
   ];
+  const descRefs = useEqualHeights(plans.length);
 
   return (
     <section 
@@ -225,7 +216,7 @@ export default function PricingSection() {
           </div>
 
           
-          <div className="mx-auto mt-6 grid w-full max-w-[1380px] grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 items-stretch">
+          <div className="mx-auto mt-6 grid w-full max-w-[1380px] grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-6 xl:gap-5 items-stretch">
           {plans.map((plan, index) => (
             <div
               key={plan.name}
@@ -274,42 +265,23 @@ export default function PricingSection() {
                 </div>
                 )}
               {/* Card Content */}
-              <div className={`p-6 md:p-7 h-full flex flex-col rounded-[2rem] ${plan.bgColor} text-gray-800 relative`}>
+              <div className={`p-6 h-full flex flex-col rounded-[2rem] ${plan.bgColor} text-gray-800 relative`}>
                 
                 {/* Header */}
                 <div className="text-center mb-4 relative">
-                  {/* Was text-6xl/7xl — 60px, twice the size of the section's
-                      own h2. A plan name should lead its card, not outrank the
-                      heading the card sits under. */}
-                  <h3 className={`text-4xl md:text-6xl font-bold mb-1 font-heading ${plan.headerColor} relative inline-block`}>
+                  {/* Pen font from the plans menu. 16vw keeps "פרימיום קים" on one line down to 320px. */}
+                  <h3 className="mt-3 text-[min(64px,16vw)] md:text-[60px] xl:text-[50px] leading-[1.15] whitespace-nowrap [word-spacing:-0.12em] font-normal font-['Kim_Pen',cursive] text-[var(--brand-dark)]">
                     {plan.name}
-                    {/* {plan.name === 'גולד' && <span className="absolute -top-2 -left-6 text-4xl">*</span>} */}
                   </h3>
                   
                   <div className="flex flex-col items-center justify-center mt-4">
-                    <div className="flex items-baseline gap-1 text-[var(--brand-dark)]">
-                      {/* <span className="text-4xl font-bold">{plan.price}</span>
-                      <span className="text-3xl font-bold">₪</span>
-                      <span className="text-2xl font-bold">{plan.duration}</span> */}
-                    </div>
                     {/* Commitment length is the single fact people most need in
                         order to compare these plans, so it is promoted to primary
                         ink rather than the gray-600 it used to whisper in (4.28:1
                         on the featured card — under AA as well as under-weighted). */}
-                    {/* Programme length is what the three plans actually differ
-                        by, so it is set as the headline fact rather than buried
-                        mid-sentence in the standing-order line. */}
-                    <div className="mt-3 text-[var(--text-primary)]">
-                      <span className="text-xl md:text-[24px] font-bold decoration-2 underline-offset-4 decoration-[var(--brand-primary)]">
-                        {plan.months} חודשים
-                      </span>
-                      <span className="text-xl md:text-[24px] font-bold"> &middot; </span>
-                      <span className="text-base text-xl md:text-[24px] font-bold"> {plan.duration} </span>
-                      {/* <span className="text-base"> תוכנית של </span> */}
-                    </div>
-                    {/* <div className="text-[13px] text-[var(--text-primary)] mt-1.5">
-                      {plan.commitment} <span className="opacity-80">{plan.subtitle}</span>
-                    </div> */}
+                    <p className="text-[var(--text-primary)] text-xl xl:text-lg font-bold">
+                      {plan.months} חודשים
+                    </p>
                   </div>
                 </div>
 
@@ -318,7 +290,10 @@ export default function PricingSection() {
 
                 {/* Description */}
                 <div className="mb-5" ref={(el) => { descRefs.current[index] = el; }}>
-                  <p className="text-right text-gray-700 leading-relaxed font-medium text-base md:text-lg">
+                  <p className="text-right text-lg font-bold leading-snug mb-2 text-[var(--text-primary)]" style={{ textWrap: 'balance' }}>
+                    {plan.promise}
+                  </p>
+                  <p className="text-right text-gray-700 leading-relaxed font-medium text-base">
                     {plan.description}
                   </p>
                 </div>
@@ -328,12 +303,12 @@ export default function PricingSection() {
 
                 {/* Features */}
                 <div>
-                  <h4 className={`text-xl font-heading ${plan.headerColor} mb-3 text-right font-bold`}>
-                    {plan.featuresTitle}
+                  <h4 className="text-[34px] leading-tight font-normal font-['Kim_Pen_Text',cursive] text-[var(--brand-dark)] mb-2 text-right">
+                    מה מקבלים?
                   </h4>
                   <ul className="space-y-2 text-right">
                     {plan.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-2 text-lg text-gray-700">
+                      <li key={i} className="flex items-start gap-2 text-base text-gray-700">
                         <Check
                           size={18}
                           strokeWidth={4}
@@ -345,30 +320,35 @@ export default function PricingSection() {
                     ))}
                   </ul>
                 </div>
-              <div className="mt-6 pt-2 mt-auto">
+              <div className="mt-auto pt-6 flex flex-col gap-2">
                 <a
-                  href={getWhatsAppLink(plan)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackCTA(`program_whatsapp_${plan.slug}`, "pricing")
-                  }
-                  className="group w-full inline-flex items-center justify-center gap-2
-                  py-3 px-5 rounded-full text-lg font-bold
-                  bg-[var(--brand-surface)]
-                  hover:bg-[var(--brand-dark)]
-                  text-white shadow-lg
-                  transition-all duration-200
-                  hover:shadow-xl hover:scale-[1.02]"
-                  aria-label={`שיחה בוואטסאפ על תוכנית ${plan.name}`}
-                  >
-                  <span>{plan.ctaText}</span>
+                  href="/plans"
+                  onClick={() => trackCTA(`program_details_${plan.slug}`, 'pricing')}
+                  className="group w-full min-h-[48px] inline-flex items-center justify-center gap-2
+                  px-5 rounded-full text-lg font-bold text-white
+                  bg-[var(--brand-surface)] hover:bg-[var(--brand-dark)] transition-colors duration-200"
+                  aria-label={`לפרטי התוכניות, מתוך ${plan.name}`}
+                >
+                  <span>לפרטי התוכניות</span>
                   <ArrowLeft
                     size={20}
                     strokeWidth={2.5}
                     aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:-translate-x-2"
+                    className="transition-transform duration-200 group-hover:-translate-x-1"
                   />
+                </a>
+                <a
+                  href={getWhatsAppLink(plan)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackCTA(`program_whatsapp_${plan.slug}`, 'pricing')}
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2
+                  px-5 rounded-full text-base font-bold text-[var(--text-primary)]
+                  hover:bg-[var(--brand-tint)] transition-colors duration-200"
+                  aria-label={`בואי נדבר על המסלול, שיחה בווצאפ על תוכנית ${plan.name}`}
+                >
+                  <WhatsAppIcon className="w-5 h-5" />
+                  <span>בואי נדבר על המסלול</span>
                 </a>
               </div>
               </div>
