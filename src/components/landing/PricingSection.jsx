@@ -269,10 +269,8 @@ export default function PricingSection() {
                 
                 {/* Header */}
                 <div className="text-center mb-4 relative">
-                  {/* Was text-6xl/7xl — 60px, twice the size of the section's
-                      own h2. A plan name should lead its card, not outrank the
-                      heading the card sits under. */}
-                  <h3 className={`text-4xl font-bold mb-1 font-heading text-[var(--brand-ink)] relative inline-block`}>
+                  {/* Pen font from the plans menu. 16vw keeps "פרימיום קים" on one line down to 320px. */}
+                  <h3 className="mt-3 text-[min(64px,16vw)] md:text-[60px] xl:text-[50px] leading-[1.15] whitespace-nowrap [word-spacing:-0.12em] font-normal font-['Kim_Pen',cursive] text-[var(--brand-dark)]">
                     {plan.name}
                   </h3>
                   
@@ -305,7 +303,7 @@ export default function PricingSection() {
 
                 {/* Features */}
                 <div>
-                  <h4 className={`text-xl font-heading text-[var(--brand-ink)] mb-3 text-right font-bold`}>
+                  <h4 className="text-[34px] leading-tight font-normal font-['Kim_Pen_Text',cursive] text-[var(--brand-dark)] mb-2 text-right">
                     מה מקבלים?
                   </h4>
                   <ul className="space-y-2 text-right">

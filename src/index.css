@@ -14,6 +14,11 @@
   }
 }
 
+/* Pen titles of the 2027 plans menu, taken from public/plans.html (derived from
+   Gveret Levin, SIL OFL 1.1). Thin cut for plan names, sturdier for small titles. */
+@font-face { font-family: 'Kim Pen'; src: url('./assets/fonts/kim-pen.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Kim Pen Text'; src: url('./assets/fonts/kim-pen-text.woff2') format('woff2'); font-display: swap; }
+
 /* Three local @font-face rules used to live here and all three are gone.
    'Gveret Levin Alef' was declared and never applied to anything.
    'Calibri' regular + bold came to 1.6MB of uncompressed TTF, downloaded so
